@@ -1,0 +1,14 @@
+public class Main {
+    public static void main(String[] args) {
+        String code = "code";
+        int kthIndex = 2; // TODO: use the zero-based insertion index for position 3
+
+        String first = new StringBuilder(code).insert(0, 'X').toString();
+        String last = new StringBuilder(code).insert(code.length(), 'X').toString();
+        String kth = new StringBuilder(code).insert(kthIndex, 'X').toString();
+
+        System.out.println(first);
+        System.out.println(last);
+        System.out.println(kth);
+    }
+}
