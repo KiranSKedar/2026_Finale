@@ -1,0 +1,24 @@
+public class Main {
+    public static void main(String[] args) {
+
+        StringBuilder first = new StringBuilder("planet");
+        StringBuilder last = new StringBuilder("planet");
+        StringBuilder kth = new StringBuilder("planet");
+
+        int n = 6;
+        int k = 3;
+
+        // Remove first character
+        first.deleteCharAt(0);
+
+        // Remove last character
+        last.deleteCharAt(n - 1);
+
+        // Remove kth character (1-based position)
+        kth.deleteCharAt(k - 1);
+
+        System.out.println(first);
+        System.out.println(last);
+        System.out.println(kth);
+    }
+}
