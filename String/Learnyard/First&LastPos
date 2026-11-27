@@ -1,0 +1,34 @@
+public class Main {
+    public static void main(String[] args) {
+
+        String str = "banana";
+
+        int[] first = new int[128];
+        int[] last = new int[128];
+
+        // Initialize first array with -1
+        for (int i = 0; i < 128; i++) {
+            first[i] = -1;
+        }
+
+        // Scan the string only once
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            if (first[ch] == -1) {
+                first[ch] = i;
+            }
+
+            last[ch] = i;
+        }
+
+        // Print characters in ASCII order
+        for (int i = 0; i < 128; i++) {
+
+            if (first[i] != -1) {
+                System.out.println((char) i + " " + first[i] + " " + last[i]);
+            }
+        }
+    }
+}
