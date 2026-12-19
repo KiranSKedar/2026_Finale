@@ -1,0 +1,80 @@
+https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1
+
+class Solution {
+    public int inversionCount(int arr[]) {
+        // code here
+        
+        
+        int n = arr.length;
+        
+        int left = 0;
+        
+        int right = n-1;
+        
+        
+       int ans = mergeSort(arr, left, right);
+       
+       return ans;
+    }
+    
+    public int mergeSort(int arr[], int left, int right){
+        
+        if(left >= right) return 0;
+        
+        
+        int mid = left + (right - left) / 2;
+        
+        int cnt =0;
+        
+        cnt += mergeSort(arr, left, mid);
+        cnt += mergeSort(arr, mid+1, right);
+        cnt += merging(arr,left,right,mid);
+        
+        return cnt;
+        
+    }
+    
+    public int merging(int []arr, int left, int right, int mid){
+        List<Integer> arr1=new ArrayList<Integer>();
+        List<Integer> arr2 = new ArrayList<Integer>();
+        
+        for(int i=left;i<=mid;i++){
+            arr1.add(arr[i]);
+        }
+        
+        for(int i=mid+1;i<=right;i++){
+            arr2.add(arr[i]);
+        }
+        
+        int i=0,j=0,idx=left,cnt=0;
+        
+        while(i<arr1.size() && j<arr2.size()){
+            
+            if(arr1.get(i)<=arr2.get(j)){
+                arr[idx]=arr1.get(i);
+                i++;
+            }
+        
+            else{
+                arr[idx]=arr2.get(j);
+                j++;
+                cnt+=arr1.size()-i;
+                
+            }
+            idx++;
+        }
+        
+        while(i<arr1.size()){
+             arr[idx]=arr1.get(i);
+                i++;
+                idx++;
+        }
+        
+        while(j<arr2.size()){
+             arr[idx]=arr2.get(j);
+                j++;
+                idx++;
+        }
+        return cnt;
+    }
+}
